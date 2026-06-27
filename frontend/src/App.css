@@ -1,0 +1,229 @@
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+.header {
+  background: #1e293b;
+  color: white;
+  padding: 0 24px;
+}
+.header__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header__title { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+.header__sub   { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+.header__live  { font-size: 12px; color: #4ade80; font-weight: 600; letter-spacing: 0.05em; }
+
+/* ── Layout ── */
+.main { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.layout { display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+/* ── Cards ── */
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* ── Section titles ── */
+.section-title { font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 16px; }
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.section-title-row .section-title { margin-bottom: 0; }
+.count-badge {
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.replan-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #d97706;
+  background: #fef3c7;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: auto;
+}
+
+/* ── Table ── */
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  padding: 0 12px 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+.table tr:last-child td { border-bottom: none; }
+
+.agent-name { display: block; font-weight: 500; color: #1e293b; }
+.agent-id   { display: block; font-size: 11px; color: #94a3b8; font-family: monospace; }
+
+/* ── Status badges ── */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* ── Load bar ── */
+.load-bar-wrap {
+  display: inline-block;
+  width: 64px;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.load-bar-fill { height: 100%; background: #3b82f6; border-radius: 3px; transition: width 0.3s; }
+.load-text { font-size: 11px; color: #64748b; font-family: monospace; vertical-align: middle; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-success   { background: #d1fae5; color: #065f46; }
+.btn-danger    { background: #fee2e2; color: #991b1b; }
+.btn-secondary { background: #f1f5f9; color: #475569; }
+
+/* ── Suggestion cards ── */
+.suggestion-group { margin-bottom: 20px; }
+.group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.suggestion-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: #fafafa;
+}
+.suggestion-card--replan {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.suggestion-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+.order-id   { display: block; font-family: monospace; font-size: 11px; color: #64748b; }
+.order-desc { display: block; font-weight: 600; font-size: 13px; color: #1e293b; margin-top: 2px; }
+
+.replan-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: #d97706;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.suggestion-card__agent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.label { font-size: 11px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.agent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.agent-pill__id { font-family: monospace; font-size: 10px; opacity: 0.7; }
+
+.confidence-wrap { display: flex; align-items: center; gap: 8px; }
+.confidence-bar  { width: 80px; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+.confidence-fill { height: 100%; border-radius: 3px; transition: width 0.4s; }
+.confidence-pct  { font-size: 12px; font-weight: 600; color: #1e293b; font-family: monospace; }
+
+.suggestion-card__reasoning { margin-bottom: 12px; }
+.reasoning-text { font-size: 12px; color: #475569; line-height: 1.6; margin-top: 4px; }
+
+.suggestion-card__actions  { display: flex; gap: 8px; }
+.suggestion-card__no-agent { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+/* ── Reset button ── */
+.btn-reset {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 5px;
+  border: 1px solid #475569;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-reset:hover:not(:disabled) { background: #334155; color: white; }
+.btn-reset:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Utility ── */
+.muted { font-size: 13px; color: #94a3b8; padding: 8px 0; }
+.error { font-size: 13px; color: #dc2626; padding: 8px 0; }

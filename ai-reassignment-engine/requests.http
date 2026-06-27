@@ -1,0 +1,184 @@
+### ============================================================
+### AI Reassignment Engine — Manual Test Requests
+### Run these in order to test the full end-to-end flow.
+### In VS Code: install "REST Client" extension, then click
+### "Send Request" above each block.
+### ============================================================
+
+
+### ── STEP 1: Verify agents are seeded ──────────────────────
+GET http://localhost:8080/agents
+Accept: application/json
+
+###
+
+### ── STEP 2: Verify orders are seeded ───────────────────────
+GET http://localhost:8080/orders
+Accept: application/json
+
+###
+
+### ── STEP 3: Filter orders by status ────────────────────────
+GET http://localhost:8080/orders?status=ASSIGNED
+Accept: application/json
+
+###
+
+### ── STEP 4: Create a new order (manual assignment) ─────────
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "orderId": "ORD-009",
+  "description": "Flowers – Koramangala to Indiranagar",
+  "agentId": "AGT-002"
+}
+
+###
+
+### ── STEP 5: Request an on-demand suggestion (INITIAL) ──────
+### This calls the AI strategy (or rule-based fallback).
+### Check the reasoning field in the response.
+POST http://localhost:8080/orders/ORD-009/suggest
+Accept: application/json
+
+###
+
+### ── STEP 6: View the suggestion that was just created ──────
+GET http://localhost:8080/suggestions?status=PENDING
+Accept: application/json
+
+###
+
+### ── STEP 7: Accept the suggestion ──────────────────────────
+### Replace {id} with the actual suggestion id from Step 6.
+PATCH http://localhost:8080/suggestions/1/accept
+Accept: application/json
+
+###
+
+### ── STEP 8: Confirm order is now REASSIGNED ────────────────
+GET http://localhost:8080/orders?status=REASSIGNED
+Accept: application/json
+
+###
+
+
+### ============================================================
+### THE AGENTIC LOOP — core scenario
+### ============================================================
+
+### ── STEP 9: Take agent AGT-001 OFFLINE ─────────────────────
+### This triggers the async re-planning loop.
+### AGT-001 has ORD-001, ORD-002, ORD-008 assigned to them.
+### The PATCH returns immediately (HTTP 200).
+### Suggestions are created in the background.
+PATCH http://localhost:8080/agents/AGT-001/status
+Content-Type: application/json
+
+{
+  "status": "OFFLINE",
+  "reason": "Medical Emergency"
+}
+
+###
+
+### ── STEP 10: Poll for auto-generated suggestions ────────────
+### Wait 2-3 seconds after Step 9, then run this.
+### You should see 3 suggestions with triggerReason = AGENT_OFFLINE.
+### This confirms the agentic loop fired successfully.
+GET http://localhost:8080/suggestions?status=PENDING
+Accept: application/json
+
+###
+
+### ── STEP 11: Accept one of the AGENT_OFFLINE suggestions ───
+### Replace {id} with an id from Step 10.
+PATCH http://localhost:8080/suggestions/2/accept
+Accept: application/json
+
+###
+
+### ── STEP 12: Reject another suggestion ─────────────────────
+### Replace {id} with another id from Step 10.
+PATCH http://localhost:8080/suggestions/3/reject
+Accept: application/json
+
+###
+
+### ── STEP 13: Confirm order states after accept/reject ───────
+GET http://localhost:8080/orders
+Accept: application/json
+
+###
+
+### ── STEP 14: Idempotency test ───────────────────────────────
+### Send AGT-001 OFFLINE again — should NOT create duplicate suggestions.
+### Check Step 10 again and confirm no new PENDING suggestions appear
+### for orders that already have one.
+PATCH http://localhost:8080/agents/AGT-001/status
+Content-Type: application/json
+
+{
+  "status": "OFFLINE",
+  "reason": "Second trigger — should be idempotent"
+}
+
+###
+
+### ── STEP 15: Verify all agents and current state ────────────
+GET http://localhost:8080/agents
+Accept: application/json
+
+###
+
+
+### ============================================================
+### ERROR / EDGE CASE TESTS
+### ============================================================
+
+### ── E1: Try assigning to an OFFLINE agent ──────────────────
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "orderId": "ORD-010",
+  "description": "Test – should fail",
+  "agentId": "AGT-001"
+}
+
+###
+
+### ── E2: Try accepting an already-accepted suggestion ────────
+### Replace {id} with an already accepted suggestion id.
+### Should return 400 Bad Request.
+PATCH http://localhost:8080/suggestions/1/accept
+Accept: application/json
+
+###
+
+### ── E3: Agent that does not exist ──────────────────────────
+PATCH http://localhost:8080/agents/AGT-999/status
+Content-Type: application/json
+
+{
+  "status": "OFFLINE"
+}
+
+###
+
+### ── E4: Order that does not exist ──────────────────────────
+GET http://localhost:8080/orders/ORD-999
+Accept: application/json
+
+###
+
+### ── E5: Invalid status value ────────────────────────────────
+PATCH http://localhost:8080/agents/AGT-002/status
+Content-Type: application/json
+
+{
+  "status": "SLEEPING"
+}
+
+###
